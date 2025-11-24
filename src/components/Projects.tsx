@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Globe } from "lucide-react";
+import { motion } from "framer-motion";
 
 const Projects = () => {
   const projects = [
@@ -55,16 +56,25 @@ const Projects = () => {
 
         <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
-            <Card 
+            <motion.div
               key={index}
-              className="p-8 card-hover group animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1, duration: 0.6 }}
+              viewport={{ once: true }}
             >
+              <Card 
+                className="p-8 card-hover group glass-effect h-full"
+              >
               <div className="space-y-4">
                 <div className="flex items-start justify-between">
-                  <div className="p-3 bg-gradient-to-br from-primary to-accent rounded-xl group-hover:scale-110 transition-transform">
+                  <motion.div 
+                    className="p-3 bg-gradient-to-br from-primary to-accent rounded-xl shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                    whileHover={{ scale: 1.2, rotate: 360 }}
+                    transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                  >
                     <Globe className="h-6 w-6 text-white" />
-                  </div>
+                  </motion.div>
                   <span className="text-sm font-medium text-muted-foreground bg-muted px-3 py-1 rounded-full">
                     {project.category}
                   </span>
@@ -92,7 +102,7 @@ const Projects = () => {
 
                 <Button 
                   variant="outline"
-                  className="w-full group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-colors"
+                  className="w-full hover:bg-gradient-to-r hover:from-primary hover:to-accent hover:text-white border-primary/50 hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] transition-all"
                   asChild
                 >
                   <a href={project.url} target="_blank" rel="noopener noreferrer">
@@ -101,6 +111,7 @@ const Projects = () => {
                 </Button>
               </div>
             </Card>
+            </motion.div>
           ))}
         </div>
       </div>

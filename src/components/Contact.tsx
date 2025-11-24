@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Mail, Linkedin, Phone, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
 
 const Contact = () => {
   return (
@@ -17,7 +18,13 @@ const Contact = () => {
 
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {/* Contact Info Card */}
-          <Card className="p-8 card-hover animate-fade-in">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <Card className="p-8 card-hover glass-effect neon-border h-full">
             <h3 className="text-2xl font-bold mb-6">Get In Touch</h3>
             <div className="space-y-6">
               <a 
@@ -72,9 +79,16 @@ const Contact = () => {
               </div>
             </div>
           </Card>
+          </motion.div>
 
           {/* CTA Card */}
-          <Card className="p-8 bg-gradient-to-br from-primary to-accent text-white animate-fade-in" style={{ animationDelay: "0.1s" }}>
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <Card className="p-8 bg-gradient-to-br from-primary to-accent text-white neon-border shadow-[0_0_60px_rgba(16,185,129,0.4)] h-full">
             <div className="space-y-6 h-full flex flex-col justify-center">
               <h3 className="text-2xl font-bold">Ready to Collaborate?</h3>
               <p className="text-white/90 leading-relaxed">
@@ -110,6 +124,7 @@ const Contact = () => {
               </div>
             </div>
           </Card>
+          </motion.div>
         </div>
       </div>
     </section>

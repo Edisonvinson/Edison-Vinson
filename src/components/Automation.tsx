@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Zap, FileText, Search } from "lucide-react";
+import { motion } from "framer-motion";
 
 const Automation = () => {
   const workflows = [
@@ -43,56 +44,59 @@ const Automation = () => {
 
         {/* Automation Benefits */}
         <div className="grid md:grid-cols-3 gap-6 mb-16">
-          <Card className="p-6 text-center card-hover animate-fade-in">
-            <div className="flex flex-col items-center space-y-4">
-              <div className="p-4 bg-gradient-to-br from-primary to-accent rounded-2xl">
-                <Zap className="h-8 w-8 text-white" />
-              </div>
-              <h3 className="text-xl font-bold">10x Faster</h3>
-              <p className="text-muted-foreground">
-                Automated workflows complete tasks in minutes that would take hours manually
-              </p>
-            </div>
-          </Card>
-
-          <Card className="p-6 text-center card-hover animate-fade-in" style={{ animationDelay: "0.1s" }}>
-            <div className="flex flex-col items-center space-y-4">
-              <div className="p-4 bg-gradient-to-br from-primary to-accent rounded-2xl">
-                <FileText className="h-8 w-8 text-white" />
-              </div>
-              <h3 className="text-xl font-bold">Scalable Content</h3>
-              <p className="text-muted-foreground">
-                Generate hundreds of landing pages with consistent quality and SEO optimization
-              </p>
-            </div>
-          </Card>
-
-          <Card className="p-6 text-center card-hover animate-fade-in" style={{ animationDelay: "0.2s" }}>
-            <div className="flex flex-col items-center space-y-4">
-              <div className="p-4 bg-gradient-to-br from-primary to-accent rounded-2xl">
-                <Search className="h-8 w-8 text-white" />
-              </div>
-              <h3 className="text-xl font-bold">Data-Driven</h3>
-              <p className="text-muted-foreground">
-                Automated competitor analysis provides actionable insights for content strategy
-              </p>
-            </div>
-          </Card>
+          {[
+            { icon: Zap, title: "10x Faster", description: "Automated workflows complete tasks in minutes that would take hours manually" },
+            { icon: FileText, title: "Scalable Content", description: "Generate hundreds of landing pages with consistent quality and SEO optimization" },
+            { icon: Search, title: "Data-Driven", description: "Automated competitor analysis provides actionable insights for content strategy" }
+          ].map((benefit, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.2, duration: 0.5 }}
+              viewport={{ once: true }}
+            >
+              <Card className="p-6 text-center card-hover glass-effect h-full">
+                <div className="flex flex-col items-center space-y-4">
+                  <motion.div 
+                    className="p-4 bg-gradient-to-br from-primary to-accent rounded-2xl shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                    whileHover={{ scale: 1.2, rotate: 360 }}
+                    transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                  >
+                    <benefit.icon className="h-8 w-8 text-white" />
+                  </motion.div>
+                  <h3 className="text-xl font-bold">{benefit.title}</h3>
+                  <p className="text-muted-foreground">
+                    {benefit.description}
+                  </p>
+                </div>
+              </Card>
+            </motion.div>
+          ))}
         </div>
 
         {/* Workflow Details */}
         <div className="grid md:grid-cols-2 gap-8">
           {workflows.map((workflow, index) => (
-            <Card 
+            <motion.div
               key={index}
-              className="p-8 card-hover animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ delay: index * 0.2, duration: 0.6 }}
+              viewport={{ once: true }}
             >
+              <Card 
+                className="p-8 card-hover glass-effect neon-border h-full"
+              >
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="p-4 bg-gradient-to-br from-primary to-accent rounded-xl flex-shrink-0">
+                  <motion.div 
+                    className="p-4 bg-gradient-to-br from-primary to-accent rounded-xl flex-shrink-0 shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                    whileHover={{ rotate: 360, scale: 1.1 }}
+                    transition={{ duration: 0.6 }}
+                  >
                     <workflow.icon className="h-8 w-8 text-white" />
-                  </div>
+                  </motion.div>
                   <div>
                     <h3 className="text-2xl font-bold mb-2">{workflow.title}</h3>
                     <p className="text-muted-foreground leading-relaxed">
@@ -117,11 +121,18 @@ const Automation = () => {
                 </div>
               </div>
             </Card>
+            </motion.div>
           ))}
         </div>
 
         {/* Technology Stack */}
-        <Card className="mt-12 p-8 bg-gradient-to-br from-card to-muted/30 animate-fade-in">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          <Card className="mt-12 p-8 glass-effect neon-border">
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <h3 className="text-2xl font-bold">Powered by n8n</h3>
             <p className="text-muted-foreground leading-relaxed">
@@ -141,11 +152,13 @@ const Automation = () => {
                 Data Processing
               </span>
             </div>
-          </div>
-        </Card>
+            </div>
+          </Card>
+        </motion.div>
       </div>
     </section>
   );
 };
 
 export default Automation;
+

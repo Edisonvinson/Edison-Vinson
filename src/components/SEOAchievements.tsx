@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { TrendingUp, Target, Award, BarChart3 } from "lucide-react";
+import { motion } from "framer-motion";
 
 const SEOAchievements = () => {
   const achievements = [
@@ -47,26 +48,42 @@ const SEOAchievements = () => {
         {/* Achievement Cards */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {achievements.map((achievement, index) => (
-            <Card 
+            <motion.div
               key={index}
-              className="p-6 card-hover text-center animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1, duration: 0.5 }}
+              viewport={{ once: true }}
             >
-              <div className="flex flex-col items-center space-y-4">
-                <div className="p-4 bg-gradient-to-br from-primary to-accent rounded-2xl">
-                  <achievement.icon className="h-6 w-6 text-white" />
+              <Card 
+                className="p-6 card-hover text-center glass-effect h-full"
+              >
+                <div className="flex flex-col items-center space-y-4">
+                  <motion.div 
+                    className="p-4 bg-gradient-to-br from-primary to-accent rounded-2xl shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                    whileHover={{ rotate: 360, scale: 1.2 }}
+                    transition={{ duration: 0.6 }}
+                  >
+                    <achievement.icon className="h-6 w-6 text-white" />
+                  </motion.div>
+                  <h3 className="font-bold text-lg">{achievement.metric}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {achievement.description}
+                  </p>
                 </div>
-                <h3 className="font-bold text-lg">{achievement.metric}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {achievement.description}
-                </p>
-              </div>
-            </Card>
+              </Card>
+            </motion.div>
           ))}
         </div>
 
         {/* Keyword Rankings Table */}
-        <Card className="p-8 animate-fade-in">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          <Card className="p-8 glass-effect neon-border">
           <h3 className="text-2xl font-bold mb-6 gradient-text">Featured Keyword Rankings</h3>
           <div className="overflow-x-auto">
             <table className="w-full">
@@ -81,7 +98,7 @@ const SEOAchievements = () => {
                 {keywordRankings.map((ranking, index) => (
                   <tr 
                     key={index}
-                    className="border-b border-border/50 hover:bg-muted/50 transition-colors"
+                    className="border-b border-border/50 hover:bg-primary/5 transition-colors"
                   >
                     <td className="py-4 px-4 font-medium">{ranking.keyword}</td>
                     <td className="py-4 px-4">
@@ -96,38 +113,50 @@ const SEOAchievements = () => {
             </table>
           </div>
         </Card>
+        </motion.div>
 
         {/* SEO Process */}
         <div className="mt-12 grid md:grid-cols-3 gap-8">
-          <Card className="p-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
-            <div className="space-y-3">
-              <div className="text-4xl font-bold gradient-text">01</div>
-              <h4 className="text-xl font-bold">Research & Planning</h4>
-              <p className="text-muted-foreground leading-relaxed">
-                Comprehensive keyword research, competitor analysis, and content strategy development
-              </p>
-            </div>
-          </Card>
-          
-          <Card className="p-6 animate-fade-in" style={{ animationDelay: "0.2s" }}>
-            <div className="space-y-3">
-              <div className="text-4xl font-bold gradient-text">02</div>
-              <h4 className="text-xl font-bold">Optimization</h4>
-              <p className="text-muted-foreground leading-relaxed">
-                On-page SEO implementation, technical optimization, and content optimization for target keywords
-              </p>
-            </div>
-          </Card>
-          
-          <Card className="p-6 animate-fade-in" style={{ animationDelay: "0.3s" }}>
-            <div className="space-y-3">
-              <div className="text-4xl font-bold gradient-text">03</div>
-              <h4 className="text-xl font-bold">Results & Monitoring</h4>
-              <p className="text-muted-foreground leading-relaxed">
-                Continuous tracking, performance analysis, and iterative improvements to maintain rankings
-              </p>
-            </div>
-          </Card>
+          {[
+            {
+              number: "01",
+              title: "Research & Planning",
+              description: "Comprehensive keyword research, competitor analysis, and content strategy development"
+            },
+            {
+              number: "02",
+              title: "Optimization",
+              description: "On-page SEO implementation, technical optimization, and content optimization for target keywords"
+            },
+            {
+              number: "03",
+              title: "Results & Monitoring",
+              description: "Continuous tracking, performance analysis, and iterative improvements to maintain rankings"
+            }
+          ].map((step, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ delay: index * 0.2, duration: 0.5 }}
+              viewport={{ once: true }}
+            >
+              <Card className="p-6 card-hover glass-effect h-full">
+                <div className="space-y-3">
+                  <motion.div 
+                    className="text-4xl font-bold gradient-text"
+                    whileHover={{ scale: 1.2 }}
+                  >
+                    {step.number}
+                  </motion.div>
+                  <h4 className="text-xl font-bold">{step.title}</h4>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {step.description}
+                  </p>
+                </div>
+              </Card>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

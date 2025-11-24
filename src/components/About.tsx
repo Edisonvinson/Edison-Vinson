@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Code2, Search, Workflow } from "lucide-react";
+import { motion } from "framer-motion";
 
 const About = () => {
   const highlights = [
@@ -34,26 +35,42 @@ const About = () => {
 
         <div className="grid md:grid-cols-3 gap-8">
           {highlights.map((item, index) => (
-            <Card 
+            <motion.div
               key={index}
-              className="p-8 card-hover animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ delay: index * 0.2, duration: 0.5 }}
+              viewport={{ once: true }}
             >
-              <div className="flex flex-col items-center text-center space-y-4">
-                <div className="p-4 bg-gradient-to-br from-primary to-accent rounded-2xl">
-                  <item.icon className="h-8 w-8 text-white" />
+              <Card 
+                className="p-8 card-hover glass-effect h-full"
+              >
+                <div className="flex flex-col items-center text-center space-y-4">
+                  <motion.div 
+                    className="p-4 bg-gradient-to-br from-primary to-accent rounded-2xl shadow-[0_0_30px_rgba(16,185,129,0.4)]"
+                    whileHover={{ scale: 1.1, rotate: 360 }}
+                    transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                  >
+                    <item.icon className="h-8 w-8 text-white" />
+                  </motion.div>
+                  <h3 className="text-xl font-bold">{item.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold">{item.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            </Card>
+              </Card>
+            </motion.div>
           ))}
         </div>
 
-        <div className="mt-16 animate-fade-in">
-          <Card className="p-8 md:p-12 bg-gradient-to-br from-card to-muted/30">
+        <motion.div 
+          className="mt-16"
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          <Card className="p-8 md:p-12 glass-effect bg-gradient-to-br from-card to-primary/5 neon-border">
             <div className="max-w-3xl mx-auto space-y-6">
               <h3 className="text-2xl font-bold">My Journey</h3>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -69,7 +86,7 @@ const About = () => {
               </div>
             </div>
           </Card>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

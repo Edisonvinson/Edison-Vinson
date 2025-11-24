@@ -1,12 +1,29 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Skills from "@/components/Skills";
+import Projects from "@/components/Projects";
+import SEOAchievements from "@/components/SEOAchievements";
+import Automation from "@/components/Automation";
+import Contact from "@/components/Contact";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen">
+      <Hero />
+      <About />
+      <Skills />
+      <Projects />
+      <SEOAchievements />
+      <Automation />
+      <Contact />
+      
+      {/* Footer */}
+      <footer className="py-8 px-4 border-t border-border bg-muted/30">
+        <div className="container max-w-6xl mx-auto text-center text-sm text-muted-foreground">
+          <p>© 2025 Edison Vinson. All rights reserved.</p>
+          <p className="mt-2">Digital Marketing Executive | WordPress Developer | SEO Specialist</p>
+        </div>
+      </footer>
     </div>
   );
 };

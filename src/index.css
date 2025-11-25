@@ -8,51 +8,51 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 208 100% 13%;
+    --background: 208 100% 13%;
+    --foreground: 0 0% 100%;
 
-    --card: 0 0% 98%;
-    --card-foreground: 208 100% 13%;
+    --card: 208 95% 18%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 208 100% 13%;
+    --popover: 208 95% 18%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 45 100% 50%;
+    --primary: 51 100% 50%;
     --primary-foreground: 208 100% 13%;
 
-    --secondary: 208 100% 13%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 208 90% 25%;
+    --secondary-foreground: 51 100% 50%;
 
-    --muted: 45 30% 95%;
-    --muted-foreground: 208 50% 30%;
+    --muted: 208 50% 30%;
+    --muted-foreground: 0 0% 85%;
 
-    --accent: 45 90% 55%;
+    --accent: 51 100% 60%;
     --accent-foreground: 208 100% 13%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 45 50% 85%;
-    --input: 45 40% 90%;
-    --ring: 45 100% 50%;
+    --border: 51 40% 40%;
+    --input: 208 50% 25%;
+    --ring: 51 100% 50%;
 
     --radius: 0.75rem;
 
     /* Custom gradient colors */
-    --gradient-start: 45 100% 50%;
-    --gradient-end: 45 90% 55%;
+    --gradient-start: 51 100% 50%;
+    --gradient-end: 51 100% 60%;
     
     /* Hero gradient */
-    --hero-gradient: linear-gradient(135deg, hsl(45 100% 50%) 0%, hsl(45 90% 55%) 100%);
+    --hero-gradient: linear-gradient(135deg, hsl(51 100% 50%) 0%, hsl(51 100% 60%) 100%);
     
     /* Subtle background gradient */
-    --bg-gradient: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(45 30% 98%) 100%);
+    --bg-gradient: linear-gradient(180deg, hsl(208 100% 13%) 0%, hsl(208 95% 18%) 100%);
     
     /* Card hover glow */
-    --card-glow: 0 8px 32px -8px hsl(45 100% 50% / 0.3);
+    --card-glow: 0 8px 32px -8px hsl(51 100% 50% / 0.4);
     
     /* Neon glow */
-    --neon-glow: 0 0 20px hsl(45 100% 50% / 0.5), 0 0 40px hsl(45 100% 50% / 0.3), 0 0 60px hsl(45 100% 50% / 0.1);
+    --neon-glow: 0 0 20px hsl(51 100% 50% / 0.6), 0 0 40px hsl(51 100% 50% / 0.4), 0 0 60px hsl(51 100% 50% / 0.2);
     
     /* Smooth transitions */
     --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -118,7 +118,7 @@ All colors MUST be HSL.
   }
 
   .glass-effect {
-    @apply bg-background/40 backdrop-blur-xl border border-white/10;
+    @apply bg-card/60 backdrop-blur-xl border border-primary/20;
   }
 
   .animate-fade-in {

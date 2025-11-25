@@ -17,7 +17,7 @@ function AnimatedSphere() {
     <Float speed={2} rotationIntensity={1} floatIntensity={2}>
       <Sphere ref={meshRef} args={[1, 100, 100]} scale={2.5}>
         <MeshDistortMaterial
-          color="#10b981"
+          color="#FFD700"
           attach="material"
           distort={0.4}
           speed={2}
@@ -57,7 +57,7 @@ function Particles() {
       </bufferGeometry>
       <pointsMaterial
         size={0.02}
-        color="#14b8a6"
+        color="#FFD700"
         transparent
         opacity={0.6}
         sizeAttenuation
@@ -72,7 +72,7 @@ const Scene3D = () => {
       <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
         <ambientLight intensity={0.5} />
         <directionalLight position={[10, 10, 5]} intensity={1} />
-        <pointLight position={[-10, -10, -5]} intensity={0.5} color="#14b8a6" />
+        <pointLight position={[-10, -10, -5]} intensity={0.5} color="#FFD700" />
         <AnimatedSphere />
         <Particles />
         <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.5} />

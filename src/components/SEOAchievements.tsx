@@ -84,7 +84,25 @@ const SEOAchievements = () => {
           viewport={{ once: true }}
         >
           <Card className="p-8 glass-effect neon-border">
-          <h3 className="text-2xl font-bold mb-6 gradient-text">Featured Keyword Rankings</h3>
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
+              <h3 className="text-2xl font-bold gradient-text">Featured Keyword Rankings</h3>
+              <div className="flex flex-wrap gap-3">
+                <a 
+                  href="/seo_ranked_pages.pdf" 
+                  download 
+                  className="inline-flex items-center px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-all duration-300 hover:scale-105 font-medium shadow-lg"
+                >
+                  Download SEO Rankings PDF
+                </a>
+                <a 
+                  href="/website_screenshots_1.pdf" 
+                  download 
+                  className="inline-flex items-center px-4 py-2 bg-secondary text-secondary-foreground rounded-lg hover:bg-secondary/90 transition-all duration-300 hover:scale-105 font-medium shadow-lg"
+                >
+                  Download Website Screenshots
+                </a>
+              </div>
+            </div>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
@@ -102,7 +120,7 @@ const SEOAchievements = () => {
                   >
                     <td className="py-4 px-4 font-medium">{ranking.keyword}</td>
                     <td className="py-4 px-4">
-                      <span className="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">
+                      <span className="inline-block px-3 py-1 bg-primary/10 text-primary-foreground rounded-full text-sm font-medium">
                         {ranking.position}
                       </span>
                     </td>

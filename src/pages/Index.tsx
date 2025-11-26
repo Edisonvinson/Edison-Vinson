@@ -12,11 +12,11 @@ const Index = () => {
     <div className="min-h-screen">
       <Navigation />
       <Hero />
-      <About />
-      <Skills />
       <Projects />
       <SEOAchievements />
       <Automation />
+      <Skills />
+      <About />
       <Contact />
       
       {/* Footer */}

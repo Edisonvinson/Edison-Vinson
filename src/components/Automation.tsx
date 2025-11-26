@@ -8,6 +8,7 @@ const Automation = () => {
       icon: FileText,
       title: "Automated Landing Page Creator",
       description: "Bulk landing page generation workflow using n8n that creates SEO-optimized pages based on templates and keyword lists",
+      link: "https://drive.google.com/file/d/1JzcNc2IIyTx09d6Ag_Fyb0e8n1E2xBY5/view?usp=sharing",
       features: [
         "Template-based page generation",
         "Bulk keyword processing",
@@ -20,6 +21,7 @@ const Automation = () => {
       icon: Search,
       title: "Competitor Analysis Workflow",
       description: "Automated competitor research tool that analyzes top-ranking websites for any given keyword",
+      link: "https://drive.google.com/file/d/1sE-Yl7uLZq5K6qJD-04EBthjd81S1Dq6/view?usp=sharing",
       features: [
         "Real-time competitor discovery",
         "Top 3 competitor identification",
@@ -119,6 +121,20 @@ const Automation = () => {
                     ))}
                   </ul>
                 </div>
+
+                <a 
+                  href={workflow.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity"
+                >
+                  View Workflow Screenshots
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                </a>
               </div>
             </Card>
             </motion.div>

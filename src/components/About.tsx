@@ -22,25 +22,8 @@ const About = () => {
   ];
 
   return (
-    <section id="about" className="py-12 sm:py-16 md:py-20 px-4 bg-muted/30 relative overflow-hidden">
-      {/* Floating Gradient Orbs */}
-      <motion.div
-        className="absolute top-1/4 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl"
-        animate={{
-          scale: [1, 1.4, 1],
-          opacity: [0.3, 0.6, 0.3],
-        }}
-        transition={{ duration: 7, repeat: Infinity }}
-      />
-      <motion.div
-        className="absolute bottom-1/4 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl"
-        animate={{
-          scale: [1, 1.3, 1],
-          opacity: [0.4, 0.7, 0.4],
-        }}
-        transition={{ duration: 9, repeat: Infinity }}
-      />
-      <div className="container max-w-6xl mx-auto relative z-10">
+    <section id="about" className="py-20 px-4 bg-muted/30">
+      <div className="container max-w-6xl mx-auto">
         <div className="space-y-4 text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold">
             About <span className="gradient-text">My Work</span>

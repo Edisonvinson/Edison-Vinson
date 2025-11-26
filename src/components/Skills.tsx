@@ -59,19 +59,8 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="py-12 sm:py-16 md:py-20 px-4 relative overflow-hidden">
-      {/* Parallax Background */}
-      <motion.div
-        className="absolute inset-0 opacity-30"
-        style={{
-          backgroundImage: "radial-gradient(circle at 20% 50%, rgba(255,215,0,0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(255,215,0,0.15) 0%, transparent 50%)"
-        }}
-        animate={{
-          backgroundPosition: ["0% 0%", "100% 100%"],
-        }}
-        transition={{ duration: 20, repeat: Infinity, repeatType: "reverse" }}
-      />
-      <div className="container max-w-6xl mx-auto relative z-10">
+    <section id="skills" className="py-20 px-4">
+      <div className="container max-w-6xl mx-auto">
         <div className="space-y-4 text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold">
             Skills & <span className="gradient-text">Expertise</span>

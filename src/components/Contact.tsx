@@ -5,8 +5,22 @@ import { motion } from "framer-motion";
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-20 px-4">
-      <div className="container max-w-6xl mx-auto">
+    <section id="contact" className="py-12 sm:py-16 md:py-20 px-4 relative overflow-hidden">
+      {/* Animated Grid Background */}
+      <div className="absolute inset-0 opacity-10">
+        <motion.div
+          className="w-full h-full"
+          style={{
+            backgroundImage: "linear-gradient(rgba(255,215,0,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,215,0,0.3) 1px, transparent 1px)",
+            backgroundSize: "50px 50px"
+          }}
+          animate={{
+            backgroundPosition: ["0px 0px", "50px 50px"],
+          }}
+          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+        />
+      </div>
+      <div className="container max-w-6xl mx-auto relative z-10">
         <div className="space-y-4 text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold">
             Let's <span className="gradient-text">Connect</span>

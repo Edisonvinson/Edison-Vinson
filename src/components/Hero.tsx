@@ -27,7 +27,7 @@ const Hero = () => {
             <motion.div 
               className="inline-block px-4 py-2 bg-primary/10 rounded-full neon-border backdrop-blur-sm"
               animate={{ scale: [1, 1.05, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             >
               <span className="text-sm font-medium text-primary flex items-center gap-2">
                 <Sparkles className="h-4 w-4" />
@@ -128,7 +128,7 @@ const Hero = () => {
                   scale: [1, 1.2, 1],
                   opacity: [0.3, 0.5, 0.3]
                 }}
-                transition={{ duration: 3, repeat: Infinity }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               />
               <motion.div 
                 className="relative w-80 h-80 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-primary/50 shadow-[0_0_60px_rgba(16,185,129,0.5)]"
@@ -149,7 +149,7 @@ const Hero = () => {
                   x: [0, 50, 0],
                   y: [0, -50, 0],
                 }}
-                transition={{ duration: 5, repeat: Infinity }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               />
               <motion.div
                 className="absolute bottom-0 left-0 w-20 h-20 bg-gradient-to-br from-accent to-primary rounded-full blur-sm"
@@ -157,7 +157,7 @@ const Hero = () => {
                   x: [0, -50, 0],
                   y: [0, 50, 0],
                 }}
-                transition={{ duration: 6, repeat: Infinity }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               />
             </div>
           </motion.div>

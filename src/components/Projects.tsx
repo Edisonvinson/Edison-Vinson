@@ -43,8 +43,27 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="py-20 px-4 bg-muted/30">
-      <div className="container max-w-6xl mx-auto">
+    <section id="projects" className="py-12 sm:py-16 md:py-20 px-4 bg-muted/30 relative overflow-hidden">
+      {/* Animated Background Elements */}
+      <motion.div
+        className="absolute top-20 right-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl"
+        animate={{
+          scale: [1, 1.2, 1],
+          x: [0, 50, 0],
+          y: [0, 30, 0]
+        }}
+        transition={{ duration: 8, repeat: Infinity }}
+      />
+      <motion.div
+        className="absolute bottom-20 left-10 w-80 h-80 bg-accent/5 rounded-full blur-3xl"
+        animate={{
+          scale: [1, 1.3, 1],
+          x: [0, -50, 0],
+          y: [0, -30, 0]
+        }}
+        transition={{ duration: 10, repeat: Infinity }}
+      />
+      <div className="container max-w-6xl mx-auto relative z-10">
         <div className="space-y-4 text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold">
             Featured <span className="gradient-text">Projects</span>

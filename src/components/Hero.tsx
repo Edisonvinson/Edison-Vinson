@@ -7,13 +7,13 @@ import FloatingElements from "./FloatingElements";
 
 const Hero = () => {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden px-4 py-20 pt-32">
+    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden px-4 py-20 pt-32 sm:pt-24">
       {/* 3D Background */}
       <Scene3D />
       <FloatingElements />
       
       {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background/80 via-background/50 to-background/80 -z-10" />
+      <div className="absolute inset-0 bg-gradient-to-br from-background/70 via-background/40 to-background/70 -z-10" />
       
       <div className="container max-w-6xl mx-auto relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -36,17 +36,29 @@ const Hero = () => {
             </motion.div>
             
             <motion.h1 
-              className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.8 }}
             >
               Hi, I'm{" "}
-              <span className="gradient-text animate-glow">Edison Vinson</span>
+              <motion.span 
+                className="gradient-text animate-glow"
+                animate={{ 
+                  textShadow: [
+                    "0 0 20px rgba(255,215,0,0.5)",
+                    "0 0 40px rgba(255,215,0,0.8)",
+                    "0 0 20px rgba(255,215,0,0.5)",
+                  ]
+                }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                Edison Vinson
+              </motion.span>
             </motion.h1>
             
             <motion.p 
-              className="text-xl text-muted-foreground leading-relaxed max-w-xl"
+              className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-xl"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4, duration: 0.8 }}
@@ -116,7 +128,7 @@ const Hero = () => {
           
           {/* Profile Image */}
           <motion.div 
-            className="flex justify-center lg:justify-end"
+            className="flex justify-center lg:justify-end mt-12 lg:mt-0"
             initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ delay: 0.4, duration: 1, type: "spring" }}
@@ -125,15 +137,26 @@ const Hero = () => {
               <motion.div 
                 className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-full blur-3xl"
                 animate={{ 
-                  scale: [1, 1.2, 1],
-                  opacity: [0.3, 0.5, 0.3]
+                  scale: [1, 1.3, 1],
+                  opacity: [0.4, 0.7, 0.4],
+                  rotate: [0, 180, 360]
                 }}
-                transition={{ duration: 3, repeat: Infinity }}
+                transition={{ duration: 4, repeat: Infinity }}
               />
               <motion.div 
-                className="relative w-80 h-80 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-primary/50 shadow-[0_0_60px_rgba(16,185,129,0.5)]"
-                whileHover={{ scale: 1.05 }}
+                className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-primary/50 shadow-[0_0_80px_rgba(255,215,0,0.6)]"
+                whileHover={{ 
+                  scale: 1.05,
+                  boxShadow: "0 0 100px rgba(255,215,0,0.8)"
+                }}
                 transition={{ type: "spring", stiffness: 300 }}
+                animate={{
+                  boxShadow: [
+                    "0 0 60px rgba(255,215,0,0.5)",
+                    "0 0 80px rgba(255,215,0,0.7)",
+                    "0 0 60px rgba(255,215,0,0.5)",
+                  ]
+                }}
               >
                 <img 
                   src={profilePic}
@@ -144,20 +167,42 @@ const Hero = () => {
               
               {/* Orbiting Elements */}
               <motion.div
-                className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-primary to-accent rounded-full blur-sm"
+                className="absolute top-0 right-0 w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-primary to-accent rounded-full blur-sm"
                 animate={{
                   x: [0, 50, 0],
                   y: [0, -50, 0],
+                  scale: [1, 1.2, 1],
+                  rotate: [0, 360]
                 }}
                 transition={{ duration: 5, repeat: Infinity }}
               />
               <motion.div
-                className="absolute bottom-0 left-0 w-20 h-20 bg-gradient-to-br from-accent to-primary rounded-full blur-sm"
+                className="absolute bottom-0 left-0 w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-accent to-primary rounded-full blur-sm"
                 animate={{
                   x: [0, -50, 0],
                   y: [0, 50, 0],
+                  scale: [1, 1.3, 1],
+                  rotate: [360, 0]
                 }}
                 transition={{ duration: 6, repeat: Infinity }}
+              />
+              <motion.div
+                className="absolute top-1/2 right-0 w-8 h-8 bg-primary rounded-full"
+                animate={{
+                  x: [0, 80, 0],
+                  y: [0, -80, 0],
+                  opacity: [1, 0.5, 1]
+                }}
+                transition={{ duration: 4, repeat: Infinity }}
+              />
+              <motion.div
+                className="absolute top-1/2 left-0 w-10 h-10 bg-accent rounded-full"
+                animate={{
+                  x: [0, -80, 0],
+                  y: [0, 80, 0],
+                  opacity: [1, 0.5, 1]
+                }}
+                transition={{ duration: 4.5, repeat: Infinity }}
               />
             </div>
           </motion.div>

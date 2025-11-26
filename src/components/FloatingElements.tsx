@@ -1,13 +1,14 @@
 import { motion } from "framer-motion";
 
 const FloatingElements = () => {
-  const elements = Array.from({ length: 20 }, (_, i) => ({
+  const elements = Array.from({ length: 30 }, (_, i) => ({
     id: i,
-    size: Math.random() * 100 + 50,
+    size: Math.random() * 120 + 40,
     x: Math.random() * 100,
     y: Math.random() * 100,
-    duration: Math.random() * 10 + 10,
+    duration: Math.random() * 15 + 10,
     delay: Math.random() * 5,
+    color: Math.random() > 0.5 ? "255, 215, 0" : "0, 34, 64",
   }));
 
   return (
@@ -21,13 +22,15 @@ const FloatingElements = () => {
             height: el.size,
             left: `${el.x}%`,
             top: `${el.y}%`,
-            background: `radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%)`,
+            background: `radial-gradient(circle, rgba(${el.color}, 0.15) 0%, transparent 70%)`,
+            boxShadow: `0 0 ${el.size}px rgba(${el.color}, 0.3)`,
           }}
           animate={{
-            y: [0, -30, 0],
-            x: [0, Math.random() * 20 - 10, 0],
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.6, 0.3],
+            y: [0, -40, 0],
+            x: [0, Math.random() * 30 - 15, 0],
+            scale: [1, 1.3, 1],
+            opacity: [0.4, 0.8, 0.4],
+            rotate: [0, 180, 360],
           }}
           transition={{
             duration: el.duration,
